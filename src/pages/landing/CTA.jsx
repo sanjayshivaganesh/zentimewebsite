@@ -4,9 +4,14 @@ import { Button } from "@/components/ui/button";
 import BitsBackdrop from "@/components/bits/BitsBackdrop";
 import { LAUNCH_APP_URL, INSTALL_APP_URL, OPEN_APP_LABEL } from "@/lib/links";
 
-const MICRO = ["Free to use", "Runs in your browser", "Installable as a PWA"];
+const DEFAULT_MICRO = ["Free to use", "Runs in your browser", "Installable as a PWA"];
 
-export default function CTA() {
+export default function CTA({
+  heading = "Start organising your day.",
+  body = "Open the ZenTime app to talk to Zen AI, connect your calendar, follow a realistic daily plan, and start a focus session from the next block.",
+  primaryLabel = "Get started",
+  micro = DEFAULT_MICRO,
+}) {
   return (
     <section id="get-started" className="relative scroll-mt-28 py-24 lg:py-32">
       <div className="container-page">
@@ -22,11 +27,10 @@ export default function CTA() {
 
           <div className="relative mx-auto max-w-2xl">
             <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-              Start organising your day.
+              {heading}
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-foreground/70 sm:text-lg">
-              Open the ZenTime app to talk to Zen AI, connect your calendar, follow a realistic
-              daily plan, and start a focus session from the next block.
+              {body}
             </p>
 
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -41,7 +45,7 @@ export default function CTA() {
                   size="lg"
                   className="group h-12 w-full rounded-full bg-primary px-8 text-[15px] text-primary-foreground hover:bg-primary/90 sm:w-auto"
                 >
-                  Get started
+                  {primaryLabel}
                   <ArrowUpRight className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Button>
               </a>
@@ -58,7 +62,7 @@ export default function CTA() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-              {MICRO.map((m) => (
+              {micro.map((m) => (
                 <span key={m} className="inline-flex items-center gap-1.5 text-sm text-foreground/60">
                   <Check className="h-3.5 w-3.5 text-primary" strokeWidth={3} />
                   {m}
@@ -67,8 +71,8 @@ export default function CTA() {
             </div>
 
             <p className="mt-6 text-xs text-foreground/45">
-              Free forever. <span className="text-foreground/70">Pro</span> advanced insights &amp;
-              analytics — <span className="text-foreground/70">Coming Soon</span>.
+              Free to use. <span className="text-foreground/70">Pro</span> insights —{" "}
+              <span className="text-foreground/70">Coming Soon</span>.
             </p>
           </div>
         </motion.div>

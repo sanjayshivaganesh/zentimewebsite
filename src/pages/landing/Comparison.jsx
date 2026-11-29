@@ -30,15 +30,15 @@ const ROWS = [
   },
 ];
 
-export default function Comparison() {
+export default function Comparison({
+  eyebrow = "Why ZenTime is different",
+  title = "A list, a calendar, and a timer — connected.",
+  description = "A task manager, a calendar, a timer, and a chatbot each answer one piece. ZenTime connects them so you can describe the work, organise the day, and start the next block.",
+}) {
   return (
     <section data-band="muted" className="relative border-y border-border/70 py-24 lg:py-32">
       <div className="container-page">
-        <SectionHeading
-          eyebrow="Why ZenTime is different"
-          title="A list, a calendar, and a timer — connected."
-          description="A task manager, a calendar, a timer, and a chatbot each answer one piece. ZenTime connects them so you can describe the work, organise the day, and start the next block."
-        />
+        <SectionHeading eyebrow={eyebrow} title={title} description={description} />
 
         <div className="mx-auto mt-16 max-w-4xl space-y-3">
           {ROWS.map((row, i) => (

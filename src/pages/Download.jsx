@@ -116,7 +116,7 @@ export default function Download() {
                 transition={{ duration: 0.7, delay: 0.3 }}
                 className="mt-6 text-sm text-muted-foreground"
               >
-                No installation required · Works in your browser · Free forever
+                No installation required · Works in your browser · Free to use
               </motion.p>
             </div>
 

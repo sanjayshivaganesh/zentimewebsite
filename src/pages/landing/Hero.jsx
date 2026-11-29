@@ -87,12 +87,12 @@ export default function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 max-w-[16ch] text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-none sm:text-5xl"
+              className="mt-6 max-w-[22ch] text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-none sm:text-5xl"
               data-testid="hero-headline"
             >
-              From what you need to do
+              Plan the work. Fit it into the day.
               <br />
-              <span className="text-primary">to actually getting it done.</span>
+              <span className="text-primary">Start the next block.</span>
             </motion.h1>
 
             <motion.p
@@ -101,9 +101,9 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
               className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
-              Meet ZenTime — an intelligent productivity workspace. Tell Zen AI what you need to
-              accomplish, let the scheduler organise a realistic day around your commitments, then
-              start the next block in Focus. Your time, intentionally spent.
+              ZenTime helps you turn everything you need to do into a realistic plan you can act on.
+              Capture your tasks, let AI help organise your workload, schedule work around your
+              commitments, and start focusing on what matters next.
             </motion.p>
 
             <motion.div
@@ -116,21 +116,21 @@ export default function Hero() {
                 href={LAUNCH_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Get started — open the ZenTime app"
+                aria-label="Start planning — open the ZenTime app"
                 data-testid="hero-cta-primary"
               >
                 <Button size="lg" className="group h-12 w-full rounded-full px-7 text-[15px] sm:w-auto">
-                  Get started
+                  Start planning
                   <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Button>
               </a>
-              <a href="#zen-ai" data-testid="hero-cta-secondary">
+              <a href="#how-it-works" data-testid="hero-cta-secondary">
                 <Button
                   size="lg"
                   variant="outline"
                   className="group h-12 w-full rounded-full px-7 text-[15px] sm:w-auto"
                 >
-                  Explore Zen AI
+                  See how it works
                   <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Button>
               </a>
@@ -142,7 +142,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="mt-6 text-sm text-muted-foreground"
             >
-              Free to use · Browser or PWA · Built by a student
+              Free to use · Browser or PWA
             </motion.p>
           </div>
 
@@ -166,16 +166,16 @@ export default function Hero() {
           className="mt-20 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 border-t border-border pt-10 lg:mt-24"
         >
           <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            Built for crowded weeks
+            Built for full weeks
           </span>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm font-medium text-muted-foreground/80">
-            <span>Students</span>
+            <span>Work</span>
             <span className="h-1 w-1 rounded-full bg-border" />
-            <span>University</span>
+            <span>Study</span>
             <span className="h-1 w-1 rounded-full bg-border" />
-            <span>Side projects</span>
+            <span>Projects</span>
             <span className="h-1 w-1 rounded-full bg-border" />
-            <span>Packed weeks</span>
+            <span>Life admin</span>
           </div>
         </motion.div>
       </div>

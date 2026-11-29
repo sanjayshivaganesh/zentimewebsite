@@ -27,7 +27,7 @@ export default function PlanReveal() {
           A timetable you can follow, not another list you ignore.
         </h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-          Work sits around lectures, commitments, and breaks. When the next block starts, you already know what to open.
+          Work sits around meetings, classes, and breaks. When the next block starts, you already know what to open.
         </p>
       </ScrollExpand>
     </section>

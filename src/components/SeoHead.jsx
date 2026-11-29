@@ -1,44 +1,13 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { MARKETING_SITE_URL } from "@/lib/links";
-
-const DEFAULT_DESCRIPTION =
-  "ZenTime helps you turn intentions into organised work and organised work into action. Zen AI, a priority-based scheduler, and Focus Workspace in one productivity app.";
-
-const PAGES = {
-  "/": {
-    title: "ZenTime — From what you need to do to getting it done",
-    description: DEFAULT_DESCRIPTION,
-  },
-  "/features": {
-    title: "Features — Zen AI, planning, and focus in ZenTime",
-    description:
-      "See how Zen AI works with ZenTime tasks, the daily timetable, calendar commitments, Pomodoro focus, and productivity insights.",
-  },
-  "/download": {
-    title: "Install ZenTime — Productivity app",
-    description:
-      "Open the ZenTime web app in your browser or install it as a Progressive Web App for daily planning and time management.",
-  },
-  "/faq": {
-    title: "FAQ — ZenTime productivity app",
-    description:
-      "Answers about ZenTime, Zen AI, priority-based scheduling, Google Calendar and Outlook, installing the PWA, privacy, and how this site differs from the app.",
-  },
-  "/privacy": {
-    title: "Privacy Policy — ZenTime",
-    description: "How ZenTime collects, uses, and protects your information.",
-  },
-  "/terms": {
-    title: "Terms of Service — ZenTime",
-    description: "Terms that govern your use of the ZenTime productivity app.",
-  },
-};
-
-const NOT_FOUND = {
-  title: "Page not found — ZenTime",
-  description: "This page does not exist on the ZenTime marketing site.",
-};
+import {
+  canonicalUrl,
+  getSeoPage,
+  NOT_FOUND_SEO,
+  SEO_OG_IMAGE,
+  SEO_TWITTER_CARD,
+} from "@/lib/seo";
 
 function upsertMeta(selector, attributes) {
   let el = document.head.querySelector(selector);
@@ -76,14 +45,9 @@ export default function SeoHead() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const page = PAGES[pathname];
-    const isKnown = Boolean(page);
-    const meta = page || NOT_FOUND;
-    const canonical = isKnown
-      ? pathname === "/"
-        ? `${MARKETING_SITE_URL}/`
-        : `${MARKETING_SITE_URL}${pathname}`
-      : null;
+    const page = getSeoPage(pathname);
+    const meta = page || NOT_FOUND_SEO;
+    const canonical = page ? canonicalUrl(page.path) : null;
 
     document.title = meta.title;
 
@@ -93,7 +57,7 @@ export default function SeoHead() {
     });
 
     setCanonical(canonical);
-    setRobots(isKnown ? null : "noindex, nofollow");
+    setRobots(meta.robots);
 
     upsertMeta('meta[property="og:url"]', {
       property: "og:url",
@@ -104,11 +68,14 @@ export default function SeoHead() {
       property: "og:description",
       content: meta.description,
     });
+    upsertMeta('meta[property="og:image"]', { property: "og:image", content: SEO_OG_IMAGE });
+    upsertMeta('meta[name="twitter:card"]', { name: "twitter:card", content: SEO_TWITTER_CARD });
     upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: meta.title });
     upsertMeta('meta[name="twitter:description"]', {
       name: "twitter:description",
       content: meta.description,
     });
+    upsertMeta('meta[name="twitter:image"]', { name: "twitter:image", content: SEO_OG_IMAGE });
   }, [pathname]);
 
   return null;

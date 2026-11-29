@@ -1,34 +1,42 @@
-import { MessageSquare, CalendarCheck, Play } from "lucide-react";
+import { MessageSquare, CalendarCheck, Timer } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 const STAGES = [
   {
-    id: "think",
+    id: "plan",
     icon: MessageSquare,
-    eyebrow: "Think",
-    title: "Tell Zen AI what you need to accomplish",
-    body: "Describe the work in a sentence — create tasks, break a project down, or ask whether tomorrow still fits. You do not have to tap through every form.",
+    eyebrow: "Plan",
+    title: "Get the work out of your head and into a plan.",
+    body: "Describe a task, a project, or a full day. Zen AI can create tasks, break work into steps, and check whether the workload fits. You can also add everything yourself.",
+    quoteExamples: true,
     examples: [
-      "Finish Physics and revise Chemistry today.",
-      "Break this project into manageable tasks.",
+      "Add the client deck and lab report to this week.",
+      "Break this project into steps I can schedule.",
       "Do I have time for another two-hour block?",
     ],
   },
   {
-    id: "plan",
+    id: "execute",
     icon: CalendarCheck,
-    eyebrow: "Plan",
-    title: "Let ZenTime organise the work",
-    body: "Zen AI talks to the same priority-based scheduler that builds Today’s Plan. It can create tasks, preview a timetable around commitments, and explain why something did or did not fit — then you apply or discard the change.",
-    examples: ["Deadlines and durations", "Calendar busy time", "Preview before apply"],
+    eyebrow: "Execute",
+    title: "Follow a timetable built around the time you actually have.",
+    body: "ZenTime places work around meetings, classes, and other busy time. Follow Today’s Plan, see what comes next, and track what you complete. You can preview a proposed timetable before applying it.",
+    quoteExamples: false,
+    examples: [
+      "Deadlines and task priorities",
+      "Calendar busy time",
+      "Preview before apply",
+      "A clear next scheduled task",
+    ],
   },
   {
-    id: "execute",
-    icon: Play,
-    eyebrow: "Execute",
-    title: "Move from the plan into focused work",
-    body: "You should not have to figure out what to do next after planning. The next scheduled task is the same in Zen AI, Today’s Plan, and Focus — including a Start card after Plan & Execute.",
+    id: "focus",
+    icon: Timer,
+    eyebrow: "Focus",
+    title: "Start working without choosing another tool.",
+    body: "Start Focus Workspace directly from the next scheduled task. Work through a dedicated session, use Pomodoro when you want structured intervals, and keep your focus session connected to the task you planned.",
+    quoteExamples: false,
     examples: ["Next scheduled block", "Focus Workspace", "Pomodoro from the plan"],
   },
 ];
@@ -39,14 +47,8 @@ export default function HowItWorks() {
       <div className="container-page">
         <SectionHeading
           eyebrow="How it works"
-          title={
-            <>
-              Think. Plan. Execute.
-              <br />
-              <span className="text-muted-foreground">Zen AI connects the whole loop.</span>
-            </>
-          }
-          description="ZenTime helps you turn intentions into organised work and organised work into action. The assistant is how you speak to the product; the scheduler still places the day."
+          title="Plan. Execute. Focus."
+          description="Zen AI is how you talk to the system. The scheduler still places the day."
         />
 
         <div className="mt-16 grid gap-4 lg:grid-cols-3">
@@ -67,7 +69,7 @@ export default function HowItWorks() {
                   <ul className="mt-5 space-y-1.5">
                     {stage.examples.map((item) => (
                       <li key={item} className="text-[12px] text-muted-foreground">
-                        {stage.id === "think" ? `“${item}”` : item}
+                        {stage.quoteExamples ? `“${item}”` : item}
                       </li>
                     ))}
                   </ul>

@@ -11,6 +11,14 @@ const ZEN_PREVIEW = {
   short: "Describe the work. ZenTime organises it and helps you start the next block.",
 };
 
+const HOME_SHORTS = {
+  tasks: "Deadlines, priorities, subtasks, and dependencies — also creatable through Zen AI.",
+  today: "See the work scheduled for this day, in order — not everything you wish would fit.",
+  timetable: "The scheduler places work around real commitments. Zen AI can request that plan.",
+  focus: "Start Focus from Today’s Plan, a timetable block, or a Zen AI Start card.",
+  stats: "Completion and focus history so finished work stays visible.",
+};
+
 export default function FeaturesPreview() {
   return (
     <section id="product" data-band="muted" className="relative scroll-mt-28 border-t border-border/70 py-24 lg:py-32">
@@ -18,7 +26,7 @@ export default function FeaturesPreview() {
         <SectionHeading
           eyebrow="The product"
           title="How the pieces work together."
-          description="Zen AI talks to the same tasks, timetable, and Focus Workspace you already use — not a separate chatbot bolted on the side."
+          description="Zen AI talks to the same tasks, timetable, and Focus Workspace you already use."
         />
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -60,7 +68,9 @@ export default function FeaturesPreview() {
                   </span>
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-foreground">{f.eyebrow}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.short}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {HOME_SHORTS[f.id] || f.short}
+                </p>
               </motion.div>
             );
           })}

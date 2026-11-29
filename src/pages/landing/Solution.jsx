@@ -17,15 +17,15 @@ export default function Solution() {
     <section className="relative py-24 lg:py-32">
       <div className="container-page">
         <SectionHeading
-          eyebrow="The ZenTime solution"
+          eyebrow="What ZenTime does"
           title={
             <>
-              One place for tasks, commitments,
+              One place to plan the work,
               <br />
-              <span className="text-muted-foreground">and the work of the day.</span>
+              <span className="text-muted-foreground">place it in time, and start.</span>
             </>
           }
-          description="Tell Zen AI what you need to do, or capture it yourself. Connect the calendar you already use. ZenTime builds a priority-based schedule around fixed commitments, then lets you start a focus session from the next block."
+          description="Add what you need to do. Connect Google Calendar or Outlook so busy time is real. ZenTime builds a priority-based schedule around those commitments, then lets you start Focus from the next block."
         />
 
         <div className="mt-16 lg:mt-20">

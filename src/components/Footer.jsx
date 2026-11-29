@@ -55,8 +55,8 @@ export default function Footer() {
           <div className="max-w-sm">
             <Logo testId="footer-logo" />
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-              ZenTime helps you turn intentions into organised work and organised work into action.
-              Built by a student. Your time, intentionally spent.
+              ZenTime helps you plan the work, schedule it around real time, and start a focus
+              session from the next block.
             </p>
 
             <form onSubmit={onSubscribe} className="mt-7" data-testid="newsletter-form" noValidate>
@@ -66,7 +66,7 @@ export default function Footer() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@university.edu"
+                  placeholder="you@email.com"
                   aria-label="Email address"
                   data-testid="newsletter-email"
                   className="h-11 rounded-full bg-background"
@@ -112,7 +112,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 sm:flex-row sm:items-center">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} ZenTime. A student-founded productivity app.
+            &copy; {new Date().getFullYear()} ZenTime.
           </p>
           <div className="flex items-center gap-3">
             <a

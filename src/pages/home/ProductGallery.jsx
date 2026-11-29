@@ -9,15 +9,16 @@ const ITEMS = GALLERY.map((shot) => ({
   subtitle: shot.purpose,
 }));
 
-export default function ProductGallery({ cardWidth = 260, large = false }) {
+export default function ProductGallery({
+  cardWidth = 260,
+  large = false,
+  title = "See what you are looking at.",
+  description = "Drag the ring, or sit with it. Each card is a real view of ZenTime — tasks, today, the week, focus, and what you finished.",
+}) {
   return (
     <section id="screenshots" className="relative scroll-mt-28 py-24 lg:py-32">
       <div className={large ? "mx-auto w-full max-w-[90rem] px-4 sm:px-6" : "container-page"}>
-        <SectionHeading
-          eyebrow="Inside the app"
-          title="See what you are looking at."
-          description="Drag the ring, or sit with it. Each card is a real view of ZenTime — tasks, today, the week, focus, and what you finished."
-        />
+        <SectionHeading eyebrow="Inside the app" title={title} description={description} />
 
         <div
           className={

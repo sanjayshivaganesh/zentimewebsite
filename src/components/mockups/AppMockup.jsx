@@ -29,31 +29,31 @@ const PRIORITY = {
 };
 
 const TASKS = [
-  { title: "Finish Data Structures assignment", project: "CS 201", p: "high", done: false },
-  { title: "Draft university application essay", project: "Apps", p: "high", done: false },
-  { title: "Review lecture notes — Ch. 6", project: "Biology", p: "med", done: true },
-  { title: "Complete CAS forms", project: "Extracurricular", p: "med", done: false },
-  { title: "Gym — strength session", project: "Personal", p: "low", done: false },
+  { title: "Finish client deck", project: "Client", p: "high", done: false },
+  { title: "Draft weekly report", project: "Work", p: "high", done: false },
+  { title: "Review chapter notes", project: "Study", p: "med", done: true },
+  { title: "Side project — landing page", project: "Personal", p: "med", done: false },
+  { title: "Gym", project: "Personal", p: "low", done: false },
 ];
 
 const PLAN = [
-  { time: "09:00", title: "Deep work — DS assignment", tag: "Work", accent: true, startable: true },
-  { time: "11:00", title: "Lecture — Molecular Biology", tag: "School" },
-  { time: "13:30", title: "Application essay draft", tag: "Work", accent: true, startable: true },
+  { time: "09:00", title: "Deep work — client deck", tag: "Work", accent: true, startable: true },
+  { time: "11:00", title: "Team meeting", tag: "Busy" },
+  { time: "13:30", title: "Draft weekly report", tag: "Work", accent: true, startable: true },
   { time: "16:00", title: "Gym", tag: "Commitment" },
   { time: "16:45", title: "Break", tag: "Recovery" },
 ];
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 const SLOTS = [
-  { day: 0, start: 0, span: 2, label: "School", accent: false },
+  { day: 0, start: 0, span: 2, label: "Meeting", accent: false },
   { day: 0, start: 3, span: 1, label: "Focus", accent: true },
   { day: 1, start: 1, span: 2, label: "Focus", accent: true },
-  { day: 2, start: 0, span: 1, label: "Lab", accent: false },
+  { day: 2, start: 0, span: 1, label: "Study", accent: false },
   { day: 2, start: 2, span: 2, label: "Focus", accent: true },
   { day: 3, start: 1, span: 1, label: "Gym", accent: false },
   { day: 3, start: 3, span: 1, label: "Focus", accent: true },
-  { day: 4, start: 0, span: 2, label: "Seminar", accent: false },
+  { day: 4, start: 0, span: 2, label: "Project", accent: false },
 ];
 
 function ZenView() {
@@ -69,18 +69,18 @@ function ZenView() {
         </div>
       </div>
       <div className="ml-auto max-w-[90%] rounded-2xl rounded-br-md bg-primary px-3 py-2 text-[12px] leading-relaxed text-primary-foreground">
-        Organise Physics, chemistry revision, and project work around my lecture today.
+        Organise the client deck, weekly report, and side project around my meeting today.
       </div>
       <div className="max-w-[94%] rounded-2xl rounded-bl-md border border-border bg-background/70 px-3 py-2 text-[12px] leading-relaxed text-foreground">
-        Placed around 11:00–13:00 lecture. Physics is next — start it in Focus when you apply the plan.
+        Placed around 11:00–13:00 meeting. The client deck is next — start it in Focus when you apply the plan.
       </div>
       <div className="rounded-xl border border-primary/25 bg-primary/10 p-3">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">Ready to get started?</p>
-        <p className="mt-1 text-[13px] font-medium text-foreground">Physics assignment</p>
+        <p className="mt-1 text-[13px] font-medium text-foreground">Finish client deck</p>
         <p className="text-[11px] text-muted-foreground">09:00 – 11:00</p>
         <div className="mt-2 flex justify-end">
           <span className="rounded-full bg-primary px-2.5 py-1 text-[10px] font-semibold text-primary-foreground">
-            Start Physics assignment
+            Start client deck
           </span>
         </div>
       </div>
@@ -135,7 +135,7 @@ function TodayView() {
       <div className="rounded-lg border border-primary/30 bg-primary/5 px-3 py-2.5">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">Now</p>
         <div className="mt-1 flex items-center justify-between gap-2">
-          <p className="truncate text-[13px] font-medium text-foreground">DS assignment</p>
+          <p className="truncate text-[13px] font-medium text-foreground">Client deck</p>
           <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[10px] font-semibold text-primary-foreground">
             <Play className="h-2.5 w-2.5 fill-current" /> Start
           </span>
@@ -175,7 +175,7 @@ function PomodoroView() {
     <div className="flex h-full flex-col items-center justify-center gap-5 py-4">
       <div className="rounded-lg border border-border bg-background/60 px-4 py-2 text-center">
         <p className="text-[10px] uppercase tracking-wider text-muted-foreground">From Today&apos;s Plan</p>
-        <p className="mt-0.5 text-[13px] font-medium text-foreground">Complete CAS Forms · 16:30</p>
+        <p className="mt-0.5 text-[13px] font-medium text-foreground">Draft the report · 16:30</p>
       </div>
       <div className="relative flex h-36 w-36 items-center justify-center">
         <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">

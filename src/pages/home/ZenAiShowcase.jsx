@@ -9,22 +9,27 @@ import { ZEN_AI_DEMOS } from "@/lib/zenAiContent";
 import { cn } from "@/lib/utils";
 import { LAUNCH_APP_URL } from "@/lib/links";
 
-export default function ZenAiShowcase({ nested = false }) {
-  const [activeId, setActiveId] = useState(ZEN_AI_DEMOS[1].id);
-  const demo = ZEN_AI_DEMOS.find((item) => item.id === activeId) || ZEN_AI_DEMOS[0];
+export default function ZenAiShowcase({
+  nested = false,
+  demos = ZEN_AI_DEMOS,
+  title = "More than an AI chatbot.",
+  description = "Zen AI understands your workload, works with your timetable, and helps turn plans into work you can start. The scheduler still places the blocks — the assistant is how you talk to that system.",
+}) {
+  const [activeId, setActiveId] = useState(demos[1]?.id || demos[0].id);
+  const demo = demos.find((item) => item.id === activeId) || demos[0];
 
   return (
     <section id="zen-ai" className="relative scroll-mt-28 py-24 lg:py-32">
       <div className="container-page">
         <SectionHeading
           eyebrow="Zen AI"
-          title="More than an AI chatbot."
-          description="Zen AI understands your workload, works with your timetable, and helps turn plans into work you can start. The scheduler still places the blocks — the assistant is how you talk to that system."
+          title={title}
+          description={description}
         />
 
         <Reveal className="mx-auto mt-12 max-w-5xl">
           <div className="flex flex-wrap justify-center gap-1.5">
-            {ZEN_AI_DEMOS.map((item) => (
+            {demos.map((item) => (
               <button
                 key={item.id}
                 type="button"

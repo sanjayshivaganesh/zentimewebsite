@@ -4,7 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import ProductShot from "@/components/mockups/ProductShot";
 
 const STEPS = [
-  { label: "Scheduled task", detail: "4:30 PM · Complete CAS Forms" },
+  { label: "Scheduled task", detail: "16:30 · Draft the report" },
   { label: "Start Focus", detail: "Begin from the plan" },
   { label: "Pomodoro", detail: "Do the work" },
   { label: "Complete", detail: "Record the finish" },
@@ -15,15 +15,15 @@ export default function ExecuteBridge() {
     <section data-band="muted" className="relative border-y border-border/70 py-24 lg:py-32">
       <div className="container-page">
         <SectionHeading
-          eyebrow="Execute"
+          eyebrow="Focus"
           title={
             <>
-              From scheduled work
+              From the scheduled block
               <br />
-              <span className="text-muted-foreground">to focus — without switching systems.</span>
+              <span className="text-muted-foreground">to a session you can stay in.</span>
             </>
           }
-          description="A timetable only helps if you can act on it. After Zen AI applies a plan, a Start card can open Focus Workspace on the next scheduled task — the same handoff as Today’s Plan."
+          description="A timetable only helps if you can act on it. After a plan is applied, a Start card can open Focus Workspace on the next scheduled task — the same handoff as Today’s Plan."
         />
 
         <div className="mt-14 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-2">

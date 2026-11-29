@@ -33,10 +33,10 @@ export default function ExecutionGap() {
             <>
               Task apps, calendars, and timers each answer one question.
               <br />
-              <span className="text-muted-foreground">None of them build the day for you.</span>
+              <span className="text-muted-foreground">None of them build the day.</span>
             </>
           }
-          description="A task list can show seventeen items. A calendar can show class until 16:00. A timer can count twenty-five minutes. You are still left deciding what should happen at 16:30."
+          description="A list can show seventeen items. A calendar can show you busy until 16:00. A timer can count twenty-five minutes. You are still left deciding what should happen next."
         />
 
         <div className="mt-14 grid gap-4 md:grid-cols-3">

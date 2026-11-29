@@ -18,7 +18,7 @@ const FOLDERS = [
   {
     label: "A typical day",
     sublabel: "What usually piles up",
-    items: ["Lectures until 4", "CAS forms", "Exam next week", "Gym", "Side project"],
+    items: ["Meeting at 10", "Report due Friday", "Study block", "Gym", "Side project", "Client work"],
   },
   {
     label: "Then ZenTime",
@@ -43,7 +43,7 @@ export default function UsageFolders() {
       <div className="container-page">
         <SectionHeading
           eyebrow="How people use it"
-          title="Open the week. Pull out the next thing."
+          title="Capture the load. Fit it around real time. Start."
           description="Hover or tap a folder. The notes are the same loop ZenTime is built around — capture the load, fit it around real time, then start."
         />
 

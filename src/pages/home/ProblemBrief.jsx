@@ -1,14 +1,14 @@
 import Reveal from "@/components/Reveal";
 
 const LOAD = [
-  "Homework",
-  "Exams",
-  "Projects",
-  "Applications",
-  "Extracurriculars",
-  "Gym",
-  "Meetings",
   "Deadlines",
+  "Meetings",
+  "Study",
+  "Projects",
+  "Client work",
+  "Gym",
+  "Admin",
+  "Reports",
 ];
 
 export default function ProblemBrief() {
@@ -23,12 +23,12 @@ export default function ProblemBrief() {
           <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
             The list keeps growing.
             <br />
-            <span className="text-muted-foreground">The day still has a fixed amount of time.</span>
+            <span className="text-muted-foreground">The day does not.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            When school, projects, and personal commitments compete for the same hours, writing
-            everything down is easy. Turning that list into a plan you can actually start is the
-            hard part — especially when the chatbot, the calendar, and the timer do not share a day.
+            Deadlines, meetings, study, projects, and personal commitments compete for the same hours.
+            Writing everything down is easy. Turning that list into a day you can actually start is the
+            hard part — especially when your planner, calendar, and timer do not share a schedule.
           </p>
         </Reveal>
 
